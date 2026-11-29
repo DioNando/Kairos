@@ -166,7 +166,8 @@ fun PlanningScreen(
     onRemoveBlock: (TimeBlock) -> Unit,
     onCompleteBlock: (TimeBlock) -> Unit,
     onCompleteTask: (Task) -> Unit,
-    onStartFocus: (Task) -> Unit,
+    /** Lance le minuteur sur la tâche, cadré par le bloc. */
+    onStartFocus: (Task, TimeBlock) -> Unit,
     onOpenTask: (Task) -> Unit,
     onOpenSettings: () -> Unit,
     onBack: () -> Unit,
@@ -485,7 +486,7 @@ fun PlanningScreen(
                 },
                 onFocus = {
                     blockSheetId = null
-                    onStartFocus(task)
+                    onStartFocus(task, block)
                 },
                 onDuration = { onUpdateBlock(block.copy(minutes = it)) },
                 onLater = {

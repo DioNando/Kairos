@@ -146,6 +146,9 @@
     <string name="pomo_long_label">Long break</string>
     <string name="pomo_cycles_label">Cycles before long break</string>
     <string name="pomo_link_none">No linked task</string>
+    <string name="pomo_session_until">Planned session until %1$s</string>
+    <string name="pomo_done_session_title">Session complete</string>
+    <string name="pomo_done_session_text">Your time block is over. Nice work!</string>
     <string name="pomo_link_title">Link a task</string>
 
     <!-- Settings -->

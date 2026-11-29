@@ -25,6 +25,8 @@ class PomodoroSessionStore(private val context: Context) {
         /** Instant de fin (epoch ms) si en cours ; 0 si en pause. */
         val endAt: Long,
         val completedFocus: Int,
+        /** Fin (epoch ms) de la session cadrée par un bloc du Planning ; 0 si aucune. */
+        val sessionEndAt: Long = 0L,
     )
 
     private object Keys {
@@ -34,6 +36,7 @@ class PomodoroSessionStore(private val context: Context) {
         val RUNNING = booleanPreferencesKey("running")
         val END_AT = longPreferencesKey("end_at")
         val COMPLETED = intPreferencesKey("completed")
+        val SESSION_END = longPreferencesKey("session_end")
         val HAS = booleanPreferencesKey("has_session")
     }
 
@@ -46,6 +49,7 @@ class PomodoroSessionStore(private val context: Context) {
             prefs[Keys.RUNNING] = snapshot.isRunning
             prefs[Keys.END_AT] = snapshot.endAt
             prefs[Keys.COMPLETED] = snapshot.completedFocus
+            prefs[Keys.SESSION_END] = snapshot.sessionEndAt
         }
     }
 
@@ -59,6 +63,7 @@ class PomodoroSessionStore(private val context: Context) {
             isRunning = prefs[Keys.RUNNING] ?: false,
             endAt = prefs[Keys.END_AT] ?: 0L,
             completedFocus = prefs[Keys.COMPLETED] ?: 0,
+            sessionEndAt = prefs[Keys.SESSION_END] ?: 0L,
         )
     }
 

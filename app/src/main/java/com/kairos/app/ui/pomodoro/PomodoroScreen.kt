@@ -8,6 +8,8 @@ package com.kairos.app.ui.pomodoro
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
+import android.text.format.DateFormat
+import java.util.Date
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.LinearEasing
@@ -107,6 +109,7 @@ fun PomodoroScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val linkedTaskId by viewModel.linkedTaskId.collectAsStateWithLifecycle()
+    val sessionEndAt by viewModel.sessionEndAt.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Demande la permission notifications (Android 13+) à l'ouverture, pour les alertes de fin de cycle.
@@ -174,6 +177,16 @@ fun PomodoroScreen(
                 linkedTaskId = linkedTaskId,
                 onSelect = { viewModel.setLinkedTask(it) },
             )
+
+            // Session lancée depuis un bloc du Planning : les focus s'arrêtent à la fin du créneau.
+            sessionEndAt?.let { end ->
+                val endText = remember(end) { DateFormat.getTimeFormat(context).format(Date(end)) }
+                Text(
+                    text = stringResource(R.string.pomo_session_until, endText),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
 
             if (liquid) {
                 TimerLiquid(

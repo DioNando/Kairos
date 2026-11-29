@@ -59,10 +59,12 @@ object PomodoroNotifications {
     }
 
     /** Alerte (son + vibration) de fin d'une phase : focus → pause, pause → focus. */
-    fun showPhaseComplete(context: Context, finished: PomodoroPhase) {
+    fun showPhaseComplete(context: Context, finished: PomodoroPhase, sessionEnded: Boolean = false) {
         val manager = NotificationManagerCompat.from(context)
         if (!manager.areNotificationsEnabled()) return
-        val (title, text) = if (finished == PomodoroPhase.FOCUS) {
+        val (title, text) = if (sessionEnded) {
+            context.getString(R.string.pomo_done_session_title) to context.getString(R.string.pomo_done_session_text)
+        } else if (finished == PomodoroPhase.FOCUS) {
             context.getString(R.string.pomo_done_focus_title) to context.getString(R.string.pomo_done_focus_text)
         } else {
             context.getString(R.string.pomo_done_break_title) to context.getString(R.string.pomo_done_break_text)

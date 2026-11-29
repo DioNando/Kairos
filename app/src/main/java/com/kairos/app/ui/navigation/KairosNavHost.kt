@@ -42,7 +42,6 @@ import com.kairos.app.ui.labels.LabelsScreen
 import com.kairos.app.ui.matrix.LocalNextBlocks
 import com.kairos.app.ui.matrix.MatrixScreen
 import com.kairos.app.ui.planning.PlanningScreen
-import com.kairos.app.ui.pomodoro.PomodoroPhase
 import com.kairos.app.ui.pomodoro.PomodoroViewModel
 import com.kairos.app.ui.pomodoro.PomodoroScreen
 import com.kairos.app.ui.settings.SettingsScreen
@@ -231,13 +230,14 @@ fun KairosNavHost(
                 onRemoveBlock = { viewModel.removeBlock(it.id) },
                 onCompleteBlock = { viewModel.completeBlock(it.id) },
                 onCompleteTask = { viewModel.setCompleted(it.id, true) },
-                onStartFocus = { task ->
+                onStartFocus = { task, block ->
                     pomodoroViewModel.setLinkedTask(task.id)
-                    // Une session déjà en cours continue, simplement liée à cette tâche.
-                    if (!pomodoroState.active) {
-                        pomodoroViewModel.selectPhase(PomodoroPhase.FOCUS)
-                        pomodoroViewModel.start()
-                    }
+                    // Le minuteur tient dans le bloc : jusqu'à sa fin s'il est en cours, sinon pour sa
+                    // durée à partir de maintenant (bloc manqué ou lancé en avance). Une session déjà
+                    // en cours continue, liée à cette tâche et cadrée par ce bloc.
+                    val now = System.currentTimeMillis()
+                    val endAt = if (now in block.start until block.end) block.end else now + block.minutes * 60_000L
+                    pomodoroViewModel.startSessionUntil(endAt)
                     navController.navigate(Routes.POMODORO)
                 },
                 onOpenTask = { openExisting(it) },

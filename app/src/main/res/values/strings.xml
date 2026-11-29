@@ -146,6 +146,9 @@
     <string name="pomo_long_label">Pause longue</string>
     <string name="pomo_cycles_label">Cycles avant pause longue</string>
     <string name="pomo_link_none">Aucune tâche liée</string>
+    <string name="pomo_session_until">Session planifiée jusqu\'à %1$s</string>
+    <string name="pomo_done_session_title">Session terminée</string>
+    <string name="pomo_done_session_text">Le créneau prévu est fini. Bravo pour ce bloc !</string>
     <string name="pomo_link_title">Lier une tâche</string>
 
     <!-- Réglages -->

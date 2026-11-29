@@ -249,7 +249,9 @@ class KairosApp : Application() {
             scope = applicationScope,
             durations = { pomodoroDurations },
             sessionStore = pomodoroSessionStore,
-            onPhaseFinished = { phase -> PomodoroNotifications.showPhaseComplete(this, phase) },
+            onPhaseFinished = { phase, sessionEnded ->
+                PomodoroNotifications.showPhaseComplete(this, phase, sessionEnded)
+            },
             // Crédite le temps d'un focus terminé à la tâche liée (le cas échéant).
             onFocusLogged = { taskId, seconds ->
                 applicationScope.launch { repository.addFocusTime(taskId, seconds) }

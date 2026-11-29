@@ -99,3 +99,4 @@ dependencies {
 
     debugImplementation(libs.androidx.ui.tooling)
 }
+    testImplementation(libs.kotlinx.coroutines.test)

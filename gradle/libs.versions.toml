@@ -22,6 +22,7 @@ okhttp = "4.12.0"
 securityCrypto = "1.1.0-alpha06"
 junit = "4.13.2"
 robolectric = "4.14.1"
+coroutinesTest = "1.9.0"
 androidxTestCore = "1.6.1"
 # Wear OS : Data Layer (synchro téléphone↔montre), Tiles/ProtoLayout (la tuile), open-on-phone.
 playServicesWearable = "18.2.0"
@@ -63,6 +64,7 @@ wear-remote-interactions = { group = "androidx.wear", name = "wear-remote-intera
 guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidxTestCore" }
 
 [plugins]

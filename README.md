@@ -85,7 +85,8 @@ Les déplacer, c'est reclasser la tâche.
 - **Pomodoro** intégré : minuteur focus/pause ancré sur l'horloge, **persistant** (survit au
   redémarrage), **notification** de premier plan avec Pause/Reprendre/Réinitialiser, alerte de fin
   de cycle. Durées et cadence réglables ; style « cercle liquide » ou **anneau ondulé**. Une session
-  peut être **liée à une tâche** pour lui **créditer le temps** de concentration.
+  peut être **liée à une tâche** pour lui **créditer le temps** de concentration. Lancé depuis un bloc du
+  Planning, le minuteur **tient dans le créneau** : les focus s'arrêtent à la fin du bloc.
 - **Onboarding** au premier lancement (explication de la matrice d'Eisenhower).
 - **Thème** clair/sombre/système, **Material You** (Android 12+), **4 palettes** de quadrants + une
   **palette personnalisée** (choix libre des 4 couleurs).

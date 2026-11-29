@@ -19,6 +19,11 @@ class PomodoroViewModel(
 
     fun setLinkedTask(taskId: Long?) = engine.setLinkedTask(taskId)
 
+    /** Fin de la session cadrée par un bloc du Planning (null = Pomodoro libre). */
+    val sessionEndAt: StateFlow<Long?> = engine.sessionEndAt
+
+    fun startSessionUntil(endAt: Long) = engine.startSessionUntil(endAt)
+
     /** Minutes d'une session de concentration tout juste terminée (retour visuel). */
     val loggedMinutes: SharedFlow<Int> = engine.loggedMinutes
 
